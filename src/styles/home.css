@@ -1,0 +1,671 @@
+/* ==========================================================================
+   HOME.CSS — Full-Page Mandatory Scroll-Snap Homepage
+   ========================================================================== */
+
+@media (min-width: 992px) {
+  html.home-snap-active {
+    scroll-snap-type: y mandatory;
+    scroll-padding-top: var(--nav-height);
+    scroll-behavior: smooth;
+  }
+
+  .home-snap-section {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    min-height: calc(100svh - var(--nav-height));
+    display: flex;
+    align-items: center;
+  }
+
+  html.home-snap-active .footer {
+    scroll-snap-align: end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.home-snap-active {
+    scroll-snap-type: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Section Progress Rail */
+.snap-rail {
+  position: fixed;
+  right: 1.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 0.6rem 0.45rem;
+  border-radius: var(--radius-full);
+  background: rgba(6, 53, 74, 0.55);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.snap-rail__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-out), background-color 0.2s;
+  padding: 0;
+}
+
+.snap-rail__dot:hover {
+  transform: scale(1.3);
+  background: var(--color-light-accent);
+}
+
+.snap-rail__dot.is-active {
+  background: var(--color-accent);
+  transform: scale(1.35);
+}
+
+/* 1. Hero */
+.hero {
+  position: relative;
+  width: 100%;
+  padding: var(--space-7) 0;
+  color: #fff;
+  overflow: hidden;
+  background-color: var(--color-primary-dark);
+}
+
+.hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    rgba(6, 53, 74, 0.90) 0%,
+    rgba(9, 77, 107, 0.78) 52%,
+    rgba(6, 53, 74, 0.52) 100%
+  );
+  z-index: 1;
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  gap: var(--space-7);
+  align-items: end;
+}
+
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4rem 0.95rem;
+  border-radius: var(--radius-full);
+  background: rgba(245, 230, 184, 0.14);
+  border: 1px solid rgba(245, 230, 184, 0.35);
+  color: var(--color-light-accent);
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-5);
+}
+
+.hero-title {
+  font-size: clamp(2.4rem, 5vw, 4.1rem);
+  line-height: 1.08;
+  color: #fff;
+  margin-bottom: var(--space-4);
+}
+
+.hero-title em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+  color: var(--color-light-accent);
+}
+
+.hero-subtitle {
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  color: var(--color-light-accent);
+  font-weight: 500;
+  margin-bottom: var(--space-3);
+  max-width: 600px;
+}
+
+.hero-description {
+  font-size: 1.04rem;
+  color: var(--color-text-on-dark-muted);
+  max-width: 580px;
+  line-height: 1.75;
+  margin-bottom: var(--space-6);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.hero-aside {
+  background: rgba(6, 53, 74, 0.72);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(245, 230, 184, 0.28);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.hero-aside__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.hero-aside__brand img {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 2px solid var(--color-accent);
+  flex-shrink: 0;
+}
+
+.hero-aside__brand strong {
+  display: block;
+  font-family: var(--font-display);
+  color: #fff;
+}
+
+.hero-aside__brand span {
+  font-size: 0.85rem;
+  color: var(--color-light-accent);
+}
+
+.hero-facts {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.hero-facts li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-size: 0.92rem;
+  color: var(--color-text-on-dark-muted);
+}
+
+.hero-facts strong {
+  color: #fff;
+  font-family: var(--font-display);
+  text-align: right;
+}
+
+.hero-scroll-cue {
+  position: absolute;
+  bottom: var(--space-5);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-light-accent);
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+/* 2. About */
+.home-about {
+  padding: var(--space-8) 0;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.about-split {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+.about-copy h2 {
+  font-size: clamp(1.9rem, 3.2vw, 2.7rem);
+  color: var(--color-primary);
+  margin-bottom: var(--space-4);
+}
+
+.about-lead {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  line-height: 1.6;
+  color: var(--color-text);
+  margin-bottom: var(--space-4);
+  padding-left: var(--space-4);
+  border-left: 3px solid var(--color-accent);
+}
+
+.about-copy p + p {
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-5);
+}
+
+.about-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+  padding: var(--space-4) 0;
+  margin-bottom: var(--space-5);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.about-pillar strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--color-primary);
+}
+
+.about-pillar span {
+  font-size: 0.86rem;
+  color: var(--color-text-muted);
+}
+
+.about-visual__frame {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--color-border);
+  aspect-ratio: 4 / 3;
+}
+
+.about-visual__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about-visual__caption {
+  margin-top: var(--space-3);
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+  display: flex;
+  justify-content: space-between;
+}
+
+/* 3. STEM & Capstone */
+.home-stem {
+  padding: var(--space-8) 0;
+  background: var(--color-primary-dark);
+  color: #fff;
+}
+
+.stem-layout {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+.stem-intro .eyebrow { color: var(--color-light-accent); }
+.stem-intro h2 {
+  font-size: clamp(1.9rem, 3.2vw, 2.7rem);
+  color: #fff;
+  margin-bottom: var(--space-4);
+}
+.stem-intro p {
+  color: var(--color-text-on-dark-muted);
+  margin-bottom: var(--space-6);
+  line-height: 1.75;
+}
+
+.stem-pillars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.stem-pillar {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-md);
+}
+
+.stem-pillar__icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-sm);
+  background: rgba(212, 175, 55, 0.14);
+  color: var(--color-light-accent);
+  display: grid;
+  place-items: center;
+}
+
+.stem-pillar h3 { color: #fff; font-size: 1.18rem; margin-bottom: 0.35rem; }
+.stem-pillar p { color: var(--color-text-on-dark-muted); font-size: 0.95rem; }
+
+/* 4. Leadership */
+.home-leadership {
+  padding: var(--space-8) 0;
+  background: var(--color-bg);
+}
+
+.leadership-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 0.95fr;
+  gap: var(--space-6);
+  align-items: stretch;
+}
+
+.leader-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-xs);
+}
+
+.leader-card__media {
+  aspect-ratio: 4 / 4;
+  overflow: hidden;
+  background: var(--color-surface-muted);
+}
+
+.leader-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.leader-card__body { padding: var(--space-5); }
+.leader-card__body h3 { font-size: 1.2rem; color: var(--color-primary); margin-bottom: 0.2rem; }
+.leader-card__body p { font-size: 0.92rem; color: var(--color-text-muted); }
+
+.leadership-quote-panel {
+  background: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-5);
+}
+
+.leadership-quote-panel blockquote {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  line-height: 1.6;
+  color: var(--color-primary-dark);
+}
+
+/* 5. Extracurriculars & Campus */
+.home-opportunities {
+  padding: var(--space-8) 0;
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.opportunities-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: var(--space-6);
+}
+
+.campus-feature {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  min-height: 400px;
+  display: flex;
+  align-items: flex-end;
+  color: #fff;
+  box-shadow: var(--shadow-md);
+}
+
+.campus-feature img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.campus-feature__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(6, 53, 74, 0.92) 0%, rgba(6, 53, 74, 0.35) 55%, transparent 100%);
+}
+
+.campus-feature__content {
+  position: relative;
+  z-index: 1;
+  padding: var(--space-6);
+}
+
+.campus-feature__content h3 { color: #fff; font-size: 1.6rem; margin-bottom: var(--space-2); }
+.campus-feature__content p { color: var(--color-text-on-dark-muted); margin-bottom: var(--space-4); }
+
+.opportunities-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.opportunity-link-card {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  text-decoration: none;
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.opportunity-link-card:hover {
+  border-color: var(--color-primary);
+  transform: translateX(4px);
+  box-shadow: var(--shadow-sm);
+}
+
+.opportunity-link-card__tag {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-accent-dark);
+  margin-bottom: 0.25rem;
+}
+
+.opportunity-link-card h3 { font-size: 1.15rem; color: var(--color-primary); margin-bottom: 0.25rem; }
+.opportunity-link-card p { font-size: 0.9rem; color: var(--color-text-muted); }
+
+.opportunity-link-card__arrow {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border-strong);
+  display: grid;
+  place-items: center;
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+/* 6. Admissions CTA */
+.home-admissions {
+  padding: var(--space-8) 0;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+  color: #fff;
+}
+
+.admissions-banner {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: var(--space-7);
+  align-items: center;
+}
+
+.admissions-banner .eyebrow { color: var(--color-light-accent); }
+.admissions-banner h2 { font-size: clamp(1.9rem, 3.2vw, 2.6rem); color: #fff; margin-bottom: var(--space-3); }
+.admissions-banner p { color: var(--color-text-on-dark-muted); margin-bottom: var(--space-5); max-width: 600px; }
+
+.admissions-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-4);
+}
+
+.admissions-metric {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(245, 230, 184, 0.24);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+}
+
+.admissions-metric strong { display: block; font-family: var(--font-display); font-size: 1.5rem; color: var(--color-light-accent); }
+.admissions-metric span { font-size: 0.85rem; color: var(--color-text-on-dark-muted); }
+
+/* 7. Location */
+.home-location {
+  padding: var(--space-8) 0;
+  background: var(--color-bg);
+}
+
+.location-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: var(--space-7);
+  align-items: stretch;
+}
+
+.location-details {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+}
+
+.location-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.location-list li {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+}
+
+.location-list__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-muted);
+  color: var(--color-primary);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.location-list strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+}
+
+.location-list a {
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.location-list a:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.map-frame {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  min-height: 360px;
+}
+
+.map-frame iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  border: 0;
+}
+
+@media (max-width: 1024px) {
+  .snap-rail { display: none; }
+  .hero-grid,
+  .about-split,
+  .stem-layout,
+  .opportunities-grid,
+  .admissions-banner,
+  .location-grid {
+    grid-template-columns: 1fr;
+  }
+  .leadership-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .leadership-quote-panel {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-scroll-cue { display: none; }
+  .about-pillars,
+  .leadership-grid,
+  .admissions-metrics {
+    grid-template-columns: 1fr;
+  }
+  .stem-pillar {
+    grid-template-columns: 1fr;
+  }
+}

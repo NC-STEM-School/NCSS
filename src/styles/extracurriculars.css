@@ -1,0 +1,263 @@
+/* ==========================================================================
+   EXTRACURRICULARS.CSS — Pathways Hub & Individual Expandable Panels
+   ========================================================================== */
+
+.portal-stage {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-5);
+  min-height: 460px;
+}
+
+.portal-panel {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  background: var(--color-primary-dark);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: var(--space-6);
+  text-decoration: none;
+  min-height: 420px;
+  transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out), border-color 0.35s;
+}
+
+.portal-panel__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-out), filter 0.4s var(--ease-out);
+  filter: brightness(0.6) saturate(0.92);
+}
+
+.portal-panel__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(6, 53, 74, 0.96) 0%, rgba(9, 77, 107, 0.56) 58%, rgba(6, 53, 74, 0.25) 100%);
+}
+
+.portal-panel:hover,
+.portal-panel:focus-visible {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--color-accent);
+}
+
+.portal-panel:hover .portal-panel__bg,
+.portal-panel:focus-visible .portal-panel__bg {
+  transform: scale(1.06);
+  filter: brightness(0.75) saturate(1.05);
+}
+
+.portal-panel__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.portal-panel__index {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-light-accent);
+}
+
+.portal-panel__title {
+  font-size: clamp(1.55rem, 2.2vw, 2rem);
+  color: #fff;
+}
+
+.portal-panel__desc {
+  font-size: 0.95rem;
+  color: var(--color-text-on-dark-muted);
+  line-height: 1.6;
+}
+
+.portal-panel__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: var(--space-2);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--color-light-accent);
+  transition: gap 0.25s var(--ease-out);
+}
+
+.portal-panel:hover .portal-panel__cta {
+  gap: 0.85rem;
+}
+
+/* Sub-navigation bar inside each pathway */
+.pathway-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  padding-bottom: var(--space-5);
+  margin-bottom: var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.pathway-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pathway-tab {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 1.05rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  min-height: 40px;
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+.pathway-tab:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.pathway-tab.is-active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+}
+
+/* Expanded Item Grid inside Accordion */
+.expanded-detail-grid {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.expanded-detail-media {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-muted);
+}
+
+.expanded-detail-media img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.expanded-detail-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.expanded-detail-body p {
+  color: var(--color-text-secondary);
+  line-height: 1.75;
+}
+
+.expanded-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.expanded-meta-grid dt {
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-secondary);
+  margin-bottom: 0.2rem;
+}
+
+.expanded-meta-grid dd {
+  font-size: 0.92rem;
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.participants-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  list-style: none;
+}
+
+.participants-chips li {
+  padding: 0.3rem 0.7rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+}
+
+.club-milestone-box {
+  margin-top: var(--space-2);
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-accent);
+  border-radius: var(--radius-md);
+}
+
+.club-milestone-box h4 {
+  font-size: 1.05rem;
+  color: var(--color-primary);
+  margin-bottom: 0.35rem;
+}
+
+.club-milestone-box__content {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: var(--space-4);
+  margin-top: var(--space-3);
+  align-items: start;
+}
+
+.club-milestone-box__content img {
+  width: 100%;
+  border-radius: var(--radius-sm);
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+@media (max-width: 991px) {
+  .portal-stage {
+    grid-template-columns: 1fr;
+  }
+
+  .portal-panel {
+    min-height: 300px;
+  }
+
+  .expanded-detail-grid,
+  .club-milestone-box__content {
+    grid-template-columns: 1fr;
+  }
+}

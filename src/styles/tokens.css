@@ -1,0 +1,72 @@
+/* ==========================================================================
+   TOKENS.CSS — New Cairo STEM School (NCSS) Institutional Design Tokens
+   ========================================================================== */
+
+:root {
+  /* Brand Colors (Preserved NCSS Identity) */
+  --color-primary: #094d6b;
+  --color-primary-dark: #06354a;
+  --color-primary-light: #0e658b;
+  --color-secondary: #2A6B7A;
+  --color-accent: #D4AF37;
+  --color-accent-dark: #9E7D14;
+  --color-light-accent: #F5E6B8;
+  --color-cream: #fdf0c3;
+
+  /* Surfaces */
+  --color-bg: #FAFAFA;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #F1F5F8;
+  --color-surface-tint: rgba(9, 77, 107, 0.04);
+
+  /* Text (WCAG AA >= 4.5:1) */
+  --color-text: #0F172A;
+  --color-text-secondary: #334155;
+  --color-text-muted: #475569;
+  --color-text-on-dark: #F8FAFC;
+  --color-text-on-dark-muted: #CBD5E1;
+
+  /* Borders */
+  --color-border: #E2E8F0;
+  --color-border-strong: #CBD5E1;
+  --color-border-dark: rgba(255, 255, 255, 0.16);
+
+  /* Typography */
+  --font-display: var(--font-space-grotesk), 'Space Grotesk', system-ui, sans-serif;
+  --font-serif: var(--font-crimson-pro), 'Crimson Pro', Georgia, serif;
+  --font-body: var(--font-dm-sans), 'DM Sans', system-ui, sans-serif;
+
+  /* Spacing Scale (8px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(9, 77, 107, 0.05);
+  --shadow-sm: 0 2px 8px rgba(9, 77, 107, 0.07);
+  --shadow-md: 0 8px 24px rgba(9, 77, 107, 0.10);
+  --shadow-lg: 0 18px 42px rgba(6, 53, 74, 0.14);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 180ms;
+  --duration-base: 280ms;
+
+  /* Layout */
+  --nav-height: 76px;
+  --container-max: 1240px;
+  --touch-target-min: 44px;
+}
