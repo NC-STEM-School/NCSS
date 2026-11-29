@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { PageHero } from '@/components/shared/PageHero';
+import { ScrollReveal } from '@/components/shared/ScrollReveal';
 import { SPECIAL_THANKS, WEBSITE_FOUNDERS } from '@/data/school';
 import { assetPath } from '@/lib/assets';
 import '@/styles/pages.css';
@@ -56,12 +57,12 @@ export default function AboutPage() {
               grades—focusing on creativity, resilience, and problem-solving skills.
             </p>
           </div>
-          <div className="foundation-media">
+          <ScrollReveal variant="scrub-mask" className="foundation-media">
             <img
               src={assetPath('/images/foundation.jpg')}
               alt="New Cairo STEM School campus building and grounds"
             />
-          </div>
+          </ScrollReveal>
         </div>
       </section>
 

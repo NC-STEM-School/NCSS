@@ -1,31 +1,27 @@
 import type { Metadata } from 'next';
-import { Crimson_Pro, DM_Sans, Space_Grotesk } from 'next/font/google';
+import { Instrument_Sans, Newsreader } from 'next/font/google';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
+import { PageTransition } from '@/components/layout/PageTransition';
 import { assetPath } from '@/lib/assets';
 import '@/styles/tokens.css';
 import '@/styles/globals.css';
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ['latin'],
-  weight: ['500', '600', '700'],
-  variable: '--font-space-grotesk',
-});
-
-const dmSans = DM_Sans({
+const newsreader = Newsreader({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
-  variable: '--font-dm-sans',
+  style: ['normal', 'italic'],
+  variable: '--font-newsreader',
 });
 
-const crimsonPro = Crimson_Pro({
+const instrumentSans = Instrument_Sans({
   subsets: ['latin'],
-  weight: ['400', '600'],
-  style: ['normal', 'italic'],
-  variable: '--font-crimson-pro',
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-instrument-sans',
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://nc-stem-school.github.io/NCSS/'),
   title: {
     default: 'New Cairo STEM School (NCSS) — Excellence in STEM Education',
     template: '%s — New Cairo STEM School',
@@ -35,20 +31,26 @@ export const metadata: Metadata = {
   icons: {
     icon: assetPath('/images/logo.png'),
   },
+  openGraph: {
+    title: 'New Cairo STEM School (NCSS)',
+    description:
+      'A national residential STEM high school in New Cairo, Egypt, advancing scientific inquiry, Capstone engineering, and student leadership.',
+    type: 'website',
+    images: [assetPath('/images/new_hero_image.jpg')],
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${spaceGrotesk.variable} ${dmSans.variable} ${crimsonPro.variable}`}
-    >
+    <html lang="en" className={`${newsreader.variable} ${instrumentSans.variable}`}>
       <body>
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
         <Navbar />
-        <div id="main-content">{children}</div>
+        <div id="main-content">
+          <PageTransition>{children}</PageTransition>
+        </div>
         <Footer />
       </body>
     </html>

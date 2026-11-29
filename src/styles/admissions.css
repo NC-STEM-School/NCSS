@@ -1,0 +1,271 @@
+/* ==========================================================================
+   ADMISSIONS.CSS — Institutional Admissions Guide
+   ========================================================================== */
+
+.adm-hero {
+  background: var(--color-primary-dark);
+  color: #fff;
+  padding: clamp(3.5rem, 6vw, 5.25rem) 0;
+  border-bottom: 3px solid var(--color-accent);
+  overflow: hidden;
+}
+
+.adm-hero__grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: var(--space-7);
+  align-items: center;
+}
+
+.adm-hero .eyebrow { color: var(--color-light-accent); }
+
+.adm-hero__title {
+  font-size: clamp(2.35rem, 4.6vw, 3.65rem);
+  color: #fff;
+  line-height: 1.08;
+  margin-bottom: var(--space-4);
+}
+
+.adm-hero__subtitle {
+  font-size: 1.08rem;
+  color: var(--color-text-on-dark-muted);
+  max-width: 580px;
+  line-height: 1.72;
+  margin-bottom: var(--space-6);
+}
+
+.adm-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.adm-hero__media {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  aspect-ratio: 4 / 3;
+}
+
+.adm-hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Quick Jump Strip */
+.adm-jump-bar {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 0.85rem 0;
+}
+
+.adm-jump-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  list-style: none;
+}
+
+.adm-jump-list a {
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  padding: 0.35rem 0;
+  border-bottom: 2px solid transparent;
+  transition: color 160ms, border-color 160ms;
+}
+
+.adm-jump-list a:hover {
+  color: var(--color-primary);
+  border-bottom-color: var(--color-accent);
+}
+
+/* Eligibility Split Ledger */
+.adm-eligibility-grid {
+  display: grid;
+  grid-template-columns: 0.42fr 0.58fr;
+  gap: var(--space-7);
+  align-items: start;
+}
+
+.adm-ledger-list {
+  list-style: none;
+  border-top: 2px solid var(--color-primary);
+}
+
+.adm-ledger-item {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: var(--space-4);
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.adm-ledger-item dt {
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-secondary);
+}
+
+.adm-ledger-item dd {
+  color: var(--color-text);
+  line-height: 1.65;
+}
+
+/* 8 Categories */
+.adm-categories-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-4) var(--space-7);
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-5);
+}
+
+.adm-category-row {
+  display: flex;
+  gap: var(--space-3);
+  align-items: baseline;
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.adm-category-num {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-style: italic;
+  color: var(--color-primary);
+  flex-shrink: 0;
+  min-width: 28px;
+}
+
+.adm-category-row p {
+  font-size: 0.96rem;
+  color: var(--color-text-secondary);
+  line-height: 1.65;
+}
+
+/* Scrubbed Application Timeline */
+.adm-timeline-track {
+  display: grid;
+  grid-template-columns: 4px 1fr;
+  gap: var(--space-6);
+}
+
+.adm-timeline-rail {
+  background: var(--color-border-strong);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.adm-timeline-rail__fill {
+  width: 100%;
+  height: 100%;
+  background: var(--color-primary);
+  transform-origin: top center;
+  transform: scaleY(0);
+}
+
+.adm-timeline-steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.adm-step {
+  display: grid;
+  grid-template-columns: 0.36fr 0.64fr;
+  gap: var(--space-5);
+  padding-bottom: var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.adm-step:last-child { border-bottom: none; padding-bottom: 0; }
+
+.adm-step__date {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-accent-dark);
+  margin-bottom: 0.25rem;
+}
+
+.adm-step h3 { font-size: 1.35rem; color: var(--color-primary); }
+.adm-step p { color: var(--color-text-secondary); line-height: 1.72; }
+
+/* Documents Comparison (Initial vs Post-Acceptance) */
+.adm-docs-split {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-7);
+}
+
+.adm-doc-col {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+}
+
+.adm-doc-col--post {
+  border-top-color: var(--color-accent);
+}
+
+.adm-doc-col h3 {
+  font-size: 1.45rem;
+  color: var(--color-primary);
+  margin-bottom: 0.35rem;
+}
+
+.adm-doc-col__sub {
+  font-size: 0.92rem;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-5);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.adm-doc-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.adm-doc-list li {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  color: var(--color-text-secondary);
+  line-height: 1.65;
+}
+
+.adm-doc-list svg {
+  color: var(--color-primary);
+  flex-shrink: 0;
+  margin-top: 0.25rem;
+}
+
+@media (max-width: 991px) {
+  .adm-hero__grid,
+  .adm-eligibility-grid,
+  .adm-categories-grid,
+  .adm-step,
+  .adm-docs-split {
+    grid-template-columns: 1fr;
+  }
+
+  .adm-ledger-item {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+}

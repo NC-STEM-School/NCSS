@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { PageHero } from '@/components/shared/PageHero';
+import { ScrollReveal } from '@/components/shared/ScrollReveal';
 import { CampusSlider } from '@/components/campus/CampusSlider';
 import '@/styles/pages.css';
 
@@ -50,7 +51,9 @@ export default function CampusPage() {
               close-knit community that blends academics, activities, and friendship.
             </p>
           </div>
-          <CampusSlider images={OVERVIEW_IMAGES} label="Campus overview photo gallery" />
+          <ScrollReveal variant="scrub-mask">
+            <CampusSlider images={OVERVIEW_IMAGES} label="Campus overview photo gallery" />
+          </ScrollReveal>
         </div>
       </section>
 
@@ -72,7 +75,9 @@ export default function CampusPage() {
               </li>
             </ul>
           </div>
-          <CampusSlider images={LAB_IMAGES} label="NCSS laboratories photo gallery" />
+          <ScrollReveal variant="scrub-mask">
+            <CampusSlider images={LAB_IMAGES} label="NCSS laboratories photo gallery" />
+          </ScrollReveal>
         </div>
       </section>
 
@@ -87,7 +92,9 @@ export default function CampusPage() {
               including two basketball courts, a paddle court, and a football field.
             </p>
           </div>
-          <CampusSlider images={DORM_IMAGES} label="NCSS dormitories photo gallery" />
+          <ScrollReveal variant="scrub-mask">
+            <CampusSlider images={DORM_IMAGES} label="NCSS dormitories photo gallery" />
+          </ScrollReveal>
         </div>
       </section>
     </main>

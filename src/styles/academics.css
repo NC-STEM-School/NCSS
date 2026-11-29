@@ -1,0 +1,351 @@
+/* ==========================================================================
+   ACADEMICS.CSS — Editorial & Scroll-Driven Academics & Skills Page
+   ========================================================================== */
+
+.acad-hero {
+  background: var(--color-primary-dark);
+  color: #fff;
+  padding: clamp(3.5rem, 6vw, 5.5rem) 0;
+  border-bottom: 3px solid var(--color-accent);
+  overflow: hidden;
+}
+
+.acad-hero__grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: var(--space-7);
+  align-items: center;
+}
+
+.acad-hero .eyebrow { color: var(--color-light-accent); }
+
+.acad-hero__title {
+  font-size: clamp(2.4rem, 4.8vw, 3.8rem);
+  color: #fff;
+  line-height: 1.06;
+  margin-bottom: var(--space-4);
+}
+
+.acad-hero__line { display: block; overflow: hidden; }
+.acad-hero__line-inner { display: block; }
+
+.acad-hero__subtitle {
+  font-size: 1.12rem;
+  color: var(--color-text-on-dark-muted);
+  max-width: 560px;
+  line-height: 1.7;
+}
+
+.acad-hero__media {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  aspect-ratio: 4 / 3;
+}
+
+.acad-hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Learning Philosophy */
+.acad-philosophy {
+  padding: var(--space-9) 0;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.philosophy-split {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: var(--space-8);
+  align-items: start;
+}
+
+.philosophy-media-wrap {
+  position: sticky;
+  top: calc(var(--nav-height) + var(--space-5));
+}
+
+.philosophy-media {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-md);
+  aspect-ratio: 4 / 4.6;
+}
+
+.philosophy-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.philosophy-caption {
+  margin-top: var(--space-3);
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+}
+
+.philosophy-content h2 {
+  font-size: clamp(2rem, 3.4vw, 2.85rem);
+  color: var(--color-primary);
+  margin-bottom: var(--space-4);
+}
+
+.philosophy-lead {
+  font-family: var(--font-serif);
+  font-size: 1.38rem;
+  line-height: 1.55;
+  color: var(--color-text);
+  margin-bottom: var(--space-6);
+  padding-left: var(--space-4);
+  border-left: 3px solid var(--color-accent);
+}
+
+.philosophy-points {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.philosophy-point {
+  padding: var(--space-5) 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.philosophy-point:last-child {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.philosophy-point h3 {
+  font-family: var(--font-ui);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  margin-bottom: 0.35rem;
+}
+
+.philosophy-point p {
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+}
+
+/* Capstone Scroll Sequence */
+.acad-capstone {
+  padding: var(--space-9) 0;
+  background: var(--color-primary-dark);
+  color: #fff;
+}
+
+.capstone-header {
+  max-width: 720px;
+  margin-bottom: var(--space-7);
+}
+
+.capstone-header .eyebrow { color: var(--color-light-accent); }
+.capstone-header h2 { font-size: clamp(2rem, 3.5vw, 2.95rem); color: #fff; margin-bottom: var(--space-3); }
+.capstone-header p { color: var(--color-text-on-dark-muted); font-size: 1.06rem; line-height: 1.75; }
+
+.capstone-track {
+  position: relative;
+  display: grid;
+  grid-template-columns: 4px 1fr;
+  gap: var(--space-6);
+}
+
+.capstone-rail {
+  position: relative;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.capstone-rail__fill {
+  width: 100%;
+  height: 100%;
+  background: var(--color-accent);
+  transform-origin: top center;
+  transform: scaleY(0);
+}
+
+.capstone-stages {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.capstone-stage {
+  display: grid;
+  grid-template-columns: 0.38fr 0.62fr;
+  gap: var(--space-5);
+  padding-bottom: var(--space-5);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.capstone-stage:last-child { border-bottom: none; padding-bottom: 0; }
+
+.capstone-stage__label {
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-light-accent);
+  margin-bottom: 0.35rem;
+  display: block;
+}
+
+.capstone-stage h3 {
+  font-size: 1.55rem;
+  color: #fff;
+}
+
+.capstone-stage p {
+  color: var(--color-text-on-dark-muted);
+  line-height: 1.75;
+}
+
+/* Curriculum Editorial Ledger */
+.acad-curriculum {
+  padding: var(--space-9) 0;
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.curriculum-ledger {
+  border-top: 2px solid var(--color-primary);
+}
+
+.curriculum-row {
+  display: grid;
+  grid-template-columns: 0.35fr 0.65fr;
+  gap: var(--space-6);
+  padding: var(--space-6) 0;
+  border-bottom: 1px solid var(--color-border);
+  align-items: baseline;
+}
+
+.curriculum-row__group {
+  font-size: 1.55rem;
+  color: var(--color-primary);
+}
+
+.curriculum-row__list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.5rem;
+}
+
+.curriculum-row__list li {
+  font-family: var(--font-ui);
+  font-size: 1.08rem;
+  font-weight: 500;
+  color: var(--color-text);
+  padding-bottom: 0.2rem;
+  border-bottom: 1px solid var(--color-border-strong);
+}
+
+/* Labs & Facilities Visual Gallery */
+.acad-labs {
+  padding: var(--space-9) 0;
+  background: var(--color-surface);
+}
+
+.labs-editorial-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: var(--space-7);
+  align-items: start;
+}
+
+.labs-inventory {
+  list-style: none;
+  margin-top: var(--space-5);
+}
+
+.labs-inventory li {
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.labs-inventory li:last-child { border-bottom: 1px solid var(--color-border); }
+.labs-inventory strong { display: block; font-size: 1.05rem; color: var(--color-primary); margin-bottom: 0.25rem; }
+.labs-inventory span { font-size: 0.94rem; color: var(--color-text-secondary); }
+
+.labs-photo-stack {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+
+.labs-photo-card {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  aspect-ratio: 4 / 3;
+}
+
+.labs-photo-card--wide {
+  grid-column: 1 / -1;
+  aspect-ratio: 16 / 9;
+}
+
+.labs-photo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Weekly Activity Sessions */
+.acad-activities {
+  padding: var(--space-8) 0;
+  background: var(--color-surface-muted);
+  border-top: 1px solid var(--color-border);
+}
+
+.activities-band {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: var(--space-7);
+  align-items: center;
+}
+
+.activities-band h2 { font-size: clamp(1.85rem, 3vw, 2.45rem); color: var(--color-primary); margin-bottom: var(--space-3); }
+.activities-band p { color: var(--color-text-secondary); line-height: 1.75; margin-bottom: var(--space-5); }
+
+.activities-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.activities-option {
+  padding: 0.6rem 1.15rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+@media (max-width: 991px) {
+  .acad-hero__grid,
+  .philosophy-split,
+  .capstone-stage,
+  .curriculum-row,
+  .labs-editorial-grid,
+  .activities-band {
+    grid-template-columns: 1fr;
+  }
+
+  .philosophy-media-wrap {
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .labs-photo-stack { grid-template-columns: 1fr; }
+}
